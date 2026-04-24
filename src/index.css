@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300..900;1,300..900&family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Crimson Pro', serif;
+  --font-alt-serif: 'Lora', serif;
+  
+  --color-accent: var(--app-accent);
+  --color-dim: var(--app-dim);
+  --color-app-bg: var(--app-bg);
+  --color-app-text: var(--app-text);
+}
+
+@layer base {
+  body {
+    @apply transition-colors duration-500 min-h-screen font-sans;
+  }
+}
+
+/* Theme Defaults (Dark/Immersive) */
+:root {
+  --app-bg: #05070A;
+  --app-text: #F7FAFC;
+  --app-accent: #FFD700;
+  --app-dim: #A0AEC0;
+  --app-glass: rgba(255, 255, 255, 0.05);
+  --app-glass-border: rgba(255, 255, 255, 0.1);
+}
+
+.theme-light {
+  --app-bg: #F7FAFC;
+  --app-text: #1A202C;
+  --app-accent: #B8860B;
+  --app-dim: #4A5568;
+  --app-glass: rgba(0, 0, 0, 0.05);
+  --app-glass-border: rgba(0, 0, 0, 0.1);
+}
+
+.theme-sepia {
+  --app-bg: #F4ECD8;
+  --app-text: #5B4636;
+  --app-accent: #8B4513;
+  --app-dim: #7B6B5D;
+  --app-glass: rgba(91, 70, 54, 0.05);
+  --app-glass-border: rgba(91, 70, 54, 0.1);
+}
+
+body {
+  background-color: var(--app-bg);
+  color: var(--app-text);
+}
+
+.atmosphere {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  background: 
+    radial-gradient(circle at 50% -20%, var(--app-dim) 0%, var(--app-bg) 70%),
+    radial-gradient(circle at 10% 90%, var(--app-glass-border) 0%, transparent 40%);
+  filter: blur(40px);
+  opacity: 0.5;
+}
+
+.glass {
+  background-color: var(--app-glass);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--app-glass-border);
+}
+
+.glass-card {
+  background-color: var(--app-glass);
+  border: 1px solid var(--app-glass-border);
+  @apply rounded-xl p-4 transition-all duration-300;
+}
+
+.glass-card.active {
+  border-color: var(--app-accent);
+  background-color: color-mix(in srgb, var(--app-accent), transparent 90%);
+}
+
+.canvas-area {
+  background-color: color-mix(in srgb, var(--app-text), transparent 98%);
+  border: 1px solid var(--app-glass-border);
+  @apply rounded-[40px] shadow-[inset_0_0_100px_rgba(0,0,0,0.1)];
+}
+
+.bible-text {
+  @apply font-serif leading-relaxed;
+}
+
+.glow-text {
+  text-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.progress-bar-bg {
+  @apply w-full h-1 bg-white/5 rounded-[2px] mt-2 relative;
+}
+
+.progress-bar-fill {
+  @apply h-full bg-[#FFD700] rounded-[2px] shadow-[0_0_10px_rgba(255,215,0,0.3)] transition-all duration-500;
+}
+
